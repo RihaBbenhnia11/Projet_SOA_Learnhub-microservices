@@ -1,0 +1,360 @@
+{
+  "info": {
+    "_postman_id": "913ba1a5-8595-49e8-929d-0cbe95d2c0d4",
+    "name": "test projet soa _REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51819500",
+    "_collection_link": "https://go.postman.co/collection/51819500-913ba1a5-8595-49e8-929d-0cbe95d2c0d4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "créer un étudiant",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Rihabbh\",\r\n  \"email\": \"rihabbh@gmail.com\",\r\n  \"role\": \"student\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Créer un formateur",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Prof Ahmed\",\r\n  \"email\": \"profahmed@gmail.com\",\r\n  \"role\": \"instructor\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Créer un cours",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Introduction à soa\",\r\n  \"description\": \"Cours simple pour apprendre soap REST, GraphQL et gRPC.\",\r\n  \"category\": \"Programming\",\r\n  \"instructorId\": \"61409428-9dcf-4b34-850a-d6585a0a12ed\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inscrire l’étudiant",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userId\": \"07aad9e7-a90b-4782-af4a-d3a1df2c0243\",\r\n  \"courseId\": \"80cfb075-70df-4060-a784-c4fceac18f09\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/inscriptions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "inscriptions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Terminer une leçon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"inscriptionId\": \"4e01ce4a-fc74-414d-a595-c24bd7126415\",\r\n  \"lessonId\": \"lesson-1\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/progress/complete-lesson",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "progress",
+            "complete-lesson"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lister tous les utilisateurs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher un utilisateur par id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/users/07aad9e7-a90b-4782-af4a-d3a1df2c0243",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "07aad9e7-a90b-4782-af4a-d3a1df2c0243"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modifier un utilisateur",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Rihab Updated\",\r\n  \"email\": \"rihab.updated@example.com\",\r\n  \"role\": \"student\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/07aad9e7-a90b-4782-af4a-d3a1df2c0243",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "07aad9e7-a90b-4782-af4a-d3a1df2c0243"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Supprimer un utilisateur",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Rihab Updated\",\r\n  \"email\": \"rihab.updated@example.com\",\r\n  \"role\": \"student\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/07aad9e7-a90b-4782-af4a-d3a1df2c0243",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "07aad9e7-a90b-4782-af4a-d3a1df2c0243"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher tous les cours",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Programmation java\",\r\n  \"description\": \"java avancé \",\r\n  \"category\": \"Programming\",\r\n  \"instructorId\": \"35770f51-318d-46e1-bbed-850dd2b3a3ab\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher un cours par id",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Programmation java\",\r\n  \"description\": \"java avancé \",\r\n  \"category\": \"Programming\",\r\n  \"instructorId\": \"35770f51-318d-46e1-bbed-850dd2b3a3ab\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/courses/80cfb075-70df-4060-a784-c4fceac18f09",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses",
+            "80cfb075-70df-4060-a784-c4fceac18f09"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chercher un cours",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/courses/search?keyword=soa",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "soa"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chercher un cours",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Node.js Microservices Updated\",\r\n  \"description\": \"Cours modifié sur REST, GraphQL, gRPC et Kafka\",\r\n  \"category\": \"Programming\",\r\n  \"instructorId\": \"INSTRUCTOR_ID\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/courses/80cfb075-70df-4060-a784-c4fceac18f09",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses",
+            "80cfb075-70df-4060-a784-c4fceac18f09"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

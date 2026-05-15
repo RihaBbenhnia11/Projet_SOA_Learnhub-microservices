@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "daf0be41-611d-459d-8a3d-e0d4d3084c2b",
+    "name": "projet soa _kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51819500",
+    "_collection_link": "https://go.postman.co/collection/51819500-daf0be41-611d-459d-8a3d-e0d4d3084c2b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "User Service → Kafka → Inscription Service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Rihab\",\r\n  \"email\": \"rihab-kafka@example.com\",\r\n  \"role\": \"student\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Course Service → Kafka → Inscription Service + User Service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Programmation java\",\r\n  \"description\": \"java avancé \",\r\n  \"category\": \"Programming\",\r\n  \"instructorId\": \"35770f51-318d-46e1-bbed-850dd2b3a3ab\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "creation user formateur",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"rami\",\r\n  \"email\": \"rami@prof.com\",\r\n  \"role\": \"instructor\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inscription Service → Kafka → Course Service + User Service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userId\": \"747b63eb-83df-4bc2-928d-86d8db9c6d16\",\r\n  \"courseId\": \"35770f51-318d-46e1-bbed-850dd2b3a3ab\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/inscriptions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "inscriptions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inscription Service → Kafka → User Service + Course Service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"inscriptionId\": \"7d13c7d3-4335-4e2e-8576-856312dd03c4\",\r\n  \"lessonId\": \"lesson-1\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/progress/complete-lesson",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "progress",
+            "complete-lesson"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
