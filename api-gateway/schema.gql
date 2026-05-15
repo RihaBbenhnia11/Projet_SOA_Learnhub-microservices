@@ -1,0 +1,48 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+}
+
+type Course {
+  id: ID!
+  title: String!
+  description: String!
+  category: String!
+  instructorId: ID!
+  studentsCount: Int!
+}
+
+type Inscription {
+  id: ID!
+  userId: ID!
+  courseId: ID!
+  status: String!
+  progress: Float!
+}
+
+type Query {
+  users: [User]
+  user(id: ID!): User
+
+  courses: [Course]
+  course(id: ID!): Course
+  searchCourses(keyword: String!): [Course]
+
+  inscription(id: ID!): Inscription
+  inscriptionsByUser(userId: ID!): [Inscription]
+}
+
+type Mutation {
+  createUser(name: String!, email: String!, role: String!): User
+  updateUser(id: ID!, name: String!, email: String!, role: String!): User
+  deleteUser(id: ID!): Boolean
+
+  createCourse(title: String!, description: String!, category: String!, instructorId: ID!): Course
+  updateCourse(id: ID!, title: String!, description: String!, category: String!, instructorId: ID!): Course
+  deleteCourse(id: ID!): Boolean
+
+  createInscription(userId: ID!, courseId: ID!): Inscription
+  completeLesson(inscriptionId: ID!, lessonId: ID!): Inscription
+}

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package inscription;
+
+message Inscription {
+  string id = 1;
+  string userId = 2;
+  string courseId = 3;
+  string status = 4;
+  float progress = 5;
+}
+
+message CreateInscriptionRequest {
+  string userId = 1;
+  string courseId = 2;
+}
+
+message GetInscriptionRequest {
+  string id = 1;
+}
+
+message ListInscriptionsByUserRequest {
+  string userId = 1;
+}
+
+message CompleteLessonRequest {
+  string inscriptionId = 1;
+  string lessonId = 2;
+}
+
+message InscriptionResponse {
+  Inscription inscription = 1;
+}
+
+message ListInscriptionsResponse {
+  repeated Inscription inscriptions = 1;
+}
+
+service InscriptionService {
+  rpc CreateInscription(CreateInscriptionRequest) returns (InscriptionResponse);
+  rpc GetInscription(GetInscriptionRequest) returns (InscriptionResponse);
+  rpc ListInscriptionsByUser(ListInscriptionsByUserRequest) returns (ListInscriptionsResponse);
+  rpc CompleteLesson(CompleteLessonRequest) returns (InscriptionResponse);
+}
