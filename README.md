@@ -259,12 +259,10 @@ node index.js
 
 ## Tests
 
-Les tests sont réalisés avec Postman.
-
-Le dossier `postman/` contient les collections pour :
-- REST ;
-- GraphQL ;
-- gRPC ;
-- Kafka.
+Les tests sont réalisés avec Postman:
+- REST 
+- GraphQL 
+- gRPC 
+- Kafka
 
 
